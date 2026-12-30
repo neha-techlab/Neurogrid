@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroGrid: AI-Driven Self-Evolving Energy Intelligence Network</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Plotly.js for premium analytics graphs -->
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-glow"></div>
+            <h1>NEURO<span>GRID</span></h1>
+        </div>
+        <div class="subtitle">AI-Driven Self-Evolving Energy Network</div>
+        <div class="system-time" id="system-time">2026-08-23 15:52:00</div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Top Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon solar-glow">☀</div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Input Power</span>
+                    <span class="stat-value" id="stat-total-in">0.000 W</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon battery-glow">🔋</div>
+                <div class="stat-info">
+                    <span class="stat-label">Battery SOC</span>
+                    <span class="stat-value" id="stat-soc">55.00%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon cap-glow">⚡</div>
+                <div class="stat-info">
+                    <span class="stat-label">Supercap Voltage</span>
+                    <span class="stat-value" id="stat-cap">3.20 V</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon efficiency-glow">📈</div>
+                <div class="stat-info">
+                    <span class="stat-label">Converter Efficiency</span>
+                    <span class="stat-value" id="stat-eff">88.5%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Layout Grid -->
+        <div class="main-grid">
+            <!-- Left Panel: Flow Visualizer & Controller -->
+            <div class="grid-col left-col">
+                <!-- Card 1: Canvas Flow Diagram -->
+                <div class="panel-card main-canvas-card">
+                    <div class="card-header">
+                        <h2>Live Physical Schematic & Energy Flow</h2>
+                        <div class="card-badge live">LIVE FEED</div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="energy-flow-canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Card 2: Environment & Load Control -->
+                <div class="panel-card">
+                    <div class="card-header">
+                        <h2>Environment & Load Controller</h2>
+                    </div>
+                    <div class="control-grid">
+                        <div class="control-group">
+                            <label>Sunlight (LDR): <span id="val-ldr">80</span>%</label>
+                            <input type="range" id="slider-ldr" min="0" max="100" value="80">
+                        </div>
+                        <div class="control-group">
+                            <label>Wind Speed: <span id="val-wind">6.5</span> m/s</label>
+                            <input type="range" id="slider-wind" min="0" max="20" step="0.1" value="6.5">
+                        </div>
+                        <div class="control-group">
+                            <label>Vibration Force: <span id="val-vib">1.2</span> g</label>
+                            <input type="range" id="slider-vib" min="0" max="5" step="0.1" value="1.2">
+                        </div>
+                        <div class="control-group">
+                            <label>Temperature: <span id="val-temp">28</span> °C</label>
+                            <input type="range" id="slider-temp" min="15" max="45" value="28">
+                        </div>
+                        <div class="control-group full-width">
+                            <label>System Load Demand: <span id="val-load">3.5</span> W</label>
+                            <input type="range" id="slider-load" min="0.5" max="10" step="0.1" value="3.5">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Fault Injection -->
+                <div class="panel-card">
+                    <div class="card-header">
+                        <h2>Fault Isolation & Redirection Simulator</h2>
+                        <button class="btn btn-reset" onclick="resetFaults()">Reset System</button>
+                    </div>
+                    <p class="description">Click components to inject hardware failures and trigger the self-healing AI engine.</p>
+                    <div class="fault-buttons-grid">
+                        <button class="btn btn-fault" id="btn-fault-solar" onclick="toggleFault('solar')">Fail Solar PV</button>
+                        <button class="btn btn-fault" id="btn-fault-wind" onclick="toggleFault('wind')">Fail Wind Turbine</button>
+                        <button class="btn btn-fault" id="btn-fault-piezo" onclick="toggleFault('piezo')">Fail Piezo Sensor</button>
+                        <button class="btn btn-fault" id="btn-fault-thermal" onclick="toggleFault('thermal')">Fail Thermal (TEG)</button>
+                        <button class="btn btn-fault" id="btn-fault-vibration" onclick="toggleFault('vibration')">Fail Vibration Harvester</button>
+                        <button class="btn btn-fault" id="btn-fault-rf" onclick="toggleFault('rf')">Fail RF Antenna</button>
+                        <button class="btn btn-fault" id="btn-fault-battery" onclick="toggleFault('battery_degrade')">Degrade Battery</button>
+                        <button class="btn btn-fault" id="btn-fault-supercap" onclick="toggleFault('supercap_degrade')">Degrade Supercap</button>
+                        <button class="btn btn-fault" id="btn-fault-dust" onclick="toggleFault('solar_dust')">Add Solar Dust Occlusion</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: AI & Digital Twin -->
+            <div class="grid-col right-col">
+                <!-- Card 4: AI Explanation and Decider -->
+                <div class="panel-card ai-explanation-card">
+                    <div class="card-header">
+                        <h2>AI Intelligence Decision Engine</h2>
+                        <div class="card-badge ai">AI ACTIVE</div>
+                    </div>
+                    <div class="ai-details">
+                        <div class="ai-indicator-row">
+                            <div class="ai-indicator">
+                                <span class="ai-label">Active Primary Source</span>
+                                <span class="ai-value highlighted" id="ai-source">Solar</span>
+                            </div>
+                            <div class="ai-indicator">
+                                <span class="ai-label">RL Controller DQN Action</span>
+                                <span class="ai-value" id="ai-rl-action">Standard Charging</span>
+                            </div>
+                            <div class="ai-indicator">
+                                <span class="ai-label">DQN Step Reward</span>
+                                <span class="ai-value" id="ai-reward">+4.2</span>
+                            </div>
+                        </div>
+                        <div class="explain-text-box">
+                            <span class="box-title">Energy Fusion Reasoning</span>
+                            <p id="ai-explain-txt">Analyzing available energy inputs...</p>
+                        </div>
+                        <div class="explain-text-box healing-box" id="healing-alert-box">
+                            <span class="box-title text-heal">Self-Healing Status Log</span>
+                            <p id="ai-healing-txt">All nodes operational.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Energy DNA Profile -->
+                <div class="panel-card">
+                    <div class="card-header">
+                        <h2>Dynamic Energy DNA Profile</h2>
+                    </div>
+                    <div class="dna-table-container">
+                        <table class="dna-table">
+                            <thead>
+                                <tr>
+                                    <th>Source</th>
+                                    <th>DNA Score</th>
+                                    <th>Capacity</th>
+                                    <th>Stability</th>
+                                    <th>Reliability</th>
+                                    <th>Losses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dna-table-body">
+                                <!-- DNA rows dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Card 6: Swarm Energy Mesh -->
+                <div class="panel-card">
+                    <div class="card-header">
+                        <h2>Swarm Energy Negotiation Protocol (SENP)</h2>
+                        <div class="card-badge swarm">4 NODES</div>
+                    </div>
+                    <div class="swarm-container">
+                        <div class="swarm-node-grid">
+                            <div class="swarm-node" id="node-1">
+                                <h3>Node-1 (Solar)</h3>
+                                <p>Gen: <span class="node-gen">4.5W</span></p>
+                                <p>Load: <span class="node-load">3.0W</span></p>
+                                <p>Battery: <span class="node-soc">65%</span></p>
+                                <div class="node-status text-ok">Healthy</div>
+                            </div>
+                            <div class="swarm-node" id="node-2">
+                                <h3>Node-2 (Wind)</h3>
+                                <p>Gen: <span class="node-gen">2.0W</span></p>
+                                <p>Load: <span class="node-load">5.0W</span></p>
+                                <p>Battery: <span class="node-soc">40%</span></p>
+                                <div class="node-status text-ok">Healthy</div>
+                            </div>
+                            <div class="swarm-node" id="node-3">
+                                <h3>Node-3 (Piezo)</h3>
+                                <p>Gen: <span class="node-gen">0.8W</span></p>
+                                <p>Load: <span class="node-load">0.5W</span></p>
+                                <p>Battery: <span class="node-soc">82%</span></p>
+                                <div class="node-status text-ok">Healthy</div>
+                            </div>
+                            <div class="swarm-node" id="node-4">
+                                <h3>Node-4 (Thermal)</h3>
+                                <p>Gen: <span class="node-gen">0.3W</span></p>
+                                <p>Load: <span class="node-load">1.2W</span></p>
+                                <p>Battery: <span class="node-soc">25%</span></p>
+                                <div class="node-status text-degraded">Degraded</div>
+                            </div>
+                        </div>
+                        <div class="swarm-transactions">
+                            <h4>Mesh Trading Logs</h4>
+                            <div class="trade-log-list" id="trade-logs">
+                                <!-- Transaction log items -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7: Digital Twin Predictive Maintenance -->
+                <div class="panel-card">
+                    <div class="card-header">
+                        <h2>Digital Twin Predictions</h2>
+                    </div>
+                    <div class="twin-details">
+                        <div class="health-row">
+                            <span class="health-label">Battery State of Health (SOH):</span>
+                            <div class="health-bar-container">
+                                <div class="health-bar" id="twin-soh-bar" style="width: 98.2%;"></div>
+                            </div>
+                            <span id="twin-soh-text">98.2%</span>
+                        </div>
+                        <div class="health-row">
+                            <span class="health-label">Supercap Health index:</span>
+                            <div class="health-bar-container">
+                                <div class="health-bar cap-bar" id="twin-cap-bar" style="width: 100%;"></div>
+                            </div>
+                            <span id="twin-cap-text">100%</span>
+                        </div>
+                        <div class="twin-predictions-list">
+                            <h4>Twin Alerts & Scheduled Actions</h4>
+                            <ul id="twin-predictions">
+                                <li>Twin online. Waiting for telemetry data...</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Telemetry History Chart Card -->
+        <div class="panel-card chart-full-card">
+            <div class="card-header">
+                <h2>Real-Time Telemetry Analytics</h2>
+                <div class="chart-controls">
+                    <button class="btn btn-tab active" onclick="showChartTab('power')">Power Input Trends</button>
+                    <button class="btn btn-tab" onclick="showChartTab('storage')">Hybrid Storage Status</button>
+                    <button class="btn btn-tab" onclick="showChartTab('prediction')">Predictive Future Harvesting</button>
+                </div>
+            </div>
+            <div class="chart-wrapper">
+                <div id="telemetry-chart"></div>
+            </div>
+        </div>
+        
+        <!-- Deliverables Hub Tab Section -->
+        <div class="panel-card deliverables-card">
+            <div class="card-header">
+                <h2>Technical & Academic Deliverables Hub</h2>
+            </div>
+            <div class="deliverables-tab-nav">
+                <button class="btn btn-tab active" onclick="showDeliverable('circuit')">Circuit Diagram</button>
+                <button class="btn btn-tab" onclick="showDeliverable('firmware')">ESP32 Firmware</button>
+                <button class="btn btn-tab" onclick="showDeliverable('paper')">Research Paper</button>
+                <button class="btn btn-tab" onclick="showDeliverable('patent')">Patent Document</button>
+                <button class="btn btn-tab" onclick="showDeliverable('reports')">Test Reports</button>
+            </div>
+            <div class="deliverable-content-viewer" id="deliverable-viewer">
+                <!-- Content will load dynamically -->
+                <div class="loading-del">Select a deliverable tab to view documentation...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footnote -->
+    <footer>
+        <p>NeuroGrid project simulation - Designed for academic peer review and patent evaluation.</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
